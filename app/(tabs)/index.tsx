@@ -1,38 +1,45 @@
-import useTheme from "@/hooks/useTheme";
-import { Link } from "expo-router";
+import { createHomeStyles } from "@/assets/styles/home.styles";
+import useTheme, { ColorScheme } from "@/hooks/useTheme";
 import { Text, View, StyleSheet, TouchableOpacity } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
 
 export default function Index() {
-  const {toggleDarkMode}=useTheme()
-  return (
-    <View
-      style={styles.container}
-    >
-      <Text style={styles.content}>This is the to Do application. We are in the learning stage</Text>
+  const {toggleDarkMode, colors}=useTheme()
 
-      <Text style={styles.content}> Hi</Text>
+  const homeStyles=createHomeStyles(colors)
+
+  const styles=createStyles(colors)
+  
+  return (
+    <SafeAreaView
+      style={homeStyles.safeArea}
+    >
+      
+
 
       <TouchableOpacity onPress={toggleDarkMode}>
         <Text>Toggle the Mode</Text>
-        </TouchableOpacity>
+      </TouchableOpacity>
+    
 
-     
-
-    </View>
+    </SafeAreaView>
   );
 }
 
-  const styles=StyleSheet.create({
-    container:{
-      flex:1,
-      justifyContent: "center",
-      alignItems: "center",
-       backgroundColor: "gray",
-      gap:10,
-    },
+  const createStyles=(colors: ColorScheme)=>{
+    const styles=StyleSheet.create({
+      container:{
+        flex: 1,
+        justifyContent: "center",
+        alignItems:"center",
+        gap:10,
+        backgroundColor: colors.bg
+      },
+      content:{
+        fontSize: 22,
+      },
+    })
 
-    content:{
-      fontSize:45,
-    },
-
-  })
+    return styles;
+  }
